@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Крим — це Україна: Повний курс</title>
+    <style>
+        :root {
+            --blue: #0057B8;
+            --yellow: #FFDD00;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --danger: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+        }
+
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--blue) 0%, #003366 100%);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--blue), var(--yellow), var(--blue));
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        header .flag {
+            font-size: 3rem;
+            margin: 15px 0;
+            animation: wave 2s infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(3deg); }
+            75% { transform: rotate(-3deg); }
+        }
+
+        /* Navigation */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.5rem;
+        }
+
+        .nav-btn {
+            padding: 0.9rem 1.3rem;
+            margin: 0.2rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+            transition: all 0.3s;
+            border-radius: 8px;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-btn:hover {
+            background-color: #f0f4f8;
+            color: var(--blue);
+        }
+
+        .nav-btn.active {
+            color: var(--blue);
+            border-bottom: 3px solid var(--yellow);
+            background-color: #e8f4fd;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            max-width: 1000px;
+            margin: 1rem auto;
+            padding: 0 2rem;
+        }
+        .progress-bar {
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--yellow));
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .progress-text {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Content Sections */
+        .section {
+            display: none;
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .section.active { display: block; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--blue);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--yellow);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '🇺🇦';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--light);
+            padding: 0 10px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--blue), var(--yellow));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            right: -12px;
+            background: white;
+            border: 4px solid var(--blue);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+            transition: transform 0.3s;
+        }
+
+        .timeline-item:hover::after {
+            transform: scale(1.2);
+            background: var(--yellow);
+        }
+
+        .timeline-item.left { left: 0; text-align: right; }
+        .timeline-item.right { left: 50%; }
+        .timeline-item.right::after { left: -12px; }
+
+        .timeline-content {
+            padding: 20px 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid var(--blue);
+        }
+
+        .timeline-item.right .timeline-content {
+            border-left: none;
+            border-right: 4px solid var(--blue);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .timeline-year {
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            margin: 0 0 10px 0;
+            color: var(--dark);
+        }
+
+        .timeline-content p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* Info Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            padding: 18px 20px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header.danger { background: linear-gradient(135deg, var(--danger), #c0392b); }
+        .card-header.warning { background: linear-gradient(135deg, var(--warning), #d35400); }
+        .card-header.success { background: linear-gradient(135deg, var(--success), #219a52); }
+        .card-header.info { background: linear-gradient(135deg, var(--blue), #003d82); }
+
+        .card-body {
+            padding: 20px 25px;
+        }
+
+        .card-body ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .card-body li {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        .card-body strong {
+            color: var(--dark);
+        }
+
+        .stat-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin: 8px 0;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--blue);
+        }
+
+        /* Accordion for detailed info */
+        .accordion {
+            margin: 20px 0;
+        }
+
+        .accordion-item {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 15px 20px;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: #f8f9fa;
+        }
+
+        .accordion-header::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--blue);
+        }
+
+        .accordion-item.active .accordion-header::after {
+            content: '−';
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 20px;
+            background: #fafafa;
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: 15px 20px;
+            max-height: 500px;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .options button {
+            padding: 12px 18px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            cursor: pointer;
+            border-radius: 8px;
+            text-align: left;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .options button:hover:not(:disabled) {
+            border-color: var(--blue);
+            background: #f0f7ff;
+        }
+
+        .options button.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .options button.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .options button:disabled {
+            cursor: default;
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: popIn 0.4s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .score-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--blue);
+            margin: 10px 0;
+        }
+
+        /* Map Placeholder */
+        .map-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .map-placeholder {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 40px 20px;
+            margin: 20px 0;
+        }
+
+        .map-placeholder svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Heroes Section */
+        .heroes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .hero-avatar {
+            width: 100px;
+            height: 100px;
+            margin: 20px auto 15px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--yellow));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .hero-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 10px 0 5px;
+            color: var(--dark);
+        }
+
+        .hero-role {
+            color: var(--blue);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .hero-desc {
+            padding: 0 20px 20px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Resources Section */
+        .resource-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .resource-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid var(--yellow);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .resource-list a {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .resource-list a:hover {
+            text-decoration: underline;
+        }
+
+        .resource-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Call to Action */
+        .cta-box {
+            background: linear-gradient(135deg, var(--blue), #003d82);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .cta-box h3 {
+            margin: 0 0 15px 0;
+            font-size: 1.4rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            padding: 12px 25px;
+            background: var(--yellow);
+            color: var(--dark);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--dark);
+            color: white;
+            margin-top: 3rem;
+        }
+
+        footer .flag-large {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item.right { left: 0; }
+            .timeline-item.left { text-align: left; }
+            .timeline-item::after { left: 21px; }
+            .timeline-item.left::before,
+            .timeline-item.right::before {
+                left: 30px;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent white transparent transparent;
+            }
+            .timeline-content { border-left: 4px solid var(--blue) !important; border-right: none !important; }
+            
+            header h1 { font-size: 2rem; }
+            header .subtitle { font-size: 1.1rem; }
+            
+            .nav-btn { padding: 0.7rem 1rem; font-size: 0.85rem; margin: 0.1rem; }
+            
+            .section { padding: 1.5rem 1rem; }
+        }
+
+        /* Print Styles */
+        @media print {
+            .nav-container, .cta-box, .quiz-container { display: none; }
+            .section { display: block !important; page-break-after: always; }
+            body { background: white; color: black; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="flag">🇺🇦</div>
+    <h1>Крим — це Україна</h1>
+    <p class="subtitle">Історія • Окупація • Спротив • Майбутнє</p>
+</header>
+
+<div class="progress-container">
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text">Прогрес: <span id="progressText">0%</span></div>
+</div>
+
+<div class="nav-container">
+    <button class="nav-btn active" onclick="openSection('intro', 0)">🏠 Вступ</button>
+    <button class="nav-btn" onclick="openSection('history', 20)">📜 Історія</button>
+    <button class="nav-btn" onclick="openSection('occupation', 40)">⚠️ Окупація</button>
+    <button class="nav-btn" onclick="openSection('resistance', 60)">✊ Спротив</button>
+    <button class="nav-btn" onclick="openSection('law', 80)">⚖️ Право</button>
+    <button class="nav-btn" onclick="openSection('quiz', 90)">🧠 Тест</button>
+    <button class="nav-btn" onclick="openSection('resources', 100)">📚 Ресурси</button>
+</div>
+
+<!-- INTRO SECTION -->
+<div id="intro" class="section active">
+    <h2 class="section-title">Чому ця тема важлива?</h2>
+    
+    <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 25px;">
+        <p style="font-size: 1.1rem; margin-bottom: 20px;">
+            <strong>Крим — це Україна.</strong> Це не просто гасло, а історична правда, підтверджена міжнародним правом.
+        </p>
+        
+        <div class="stat-box">
+            <span>🗓️ Роки українського Криму</span>
+            <span class="stat-number">30+</span>
+        </div>
+        <div class="stat-box">
+            <span>👥 Населення півострова</span>
+            <span class="stat-number">~2.4 млн</span>
+        </div>
+        <div class="stat-box">
+            <span>🌊 Площа Автономії</span>
+            <span class="stat-number">27,000 км²</span>
+        </div>
+    </div>
+
+    <div class="map-container">
+        <h3>🗺️ Географічне положення</h3>
+        <div class="map-placeholder">
+            <p style="font-size: 1.2rem; margin: 0;">
+                Кримський півострів • Чорне та Азовське моря • Стратегічний вузол
+            </p>
+            <p style="opacity: 0.9; margin-top: 10px;">
+                * Інтерактивна карта доступна за посиланням у розділі "Ресурси"
+            </p>
+        </div>
+        <p>Крим має унікальне географічне положення, що робить його важливим для безпеки всієї Європи.</p>
+    </div>
+
+    <div class="cta-box">
+        <h3>🎯 Мета виховної години</h3>
+        <p style="margin-bottom: 20px;">
+            Зрозуміти історичний контекст, усвідомити наслідки окупації та надихнутися прикладами спротиву.
+        </p>
+        <div class="cta-buttons">
+            <button class="cta-btn" onclick="openSection('history', 20)">Почати навчання →</button>
+        </div>
+    </div>
+</div>
+
+<!-- HISTORY SECTION -->
+<div id="history" class="section">
+    <h2 class="section-title">Історія Криму: Шлях до України</h2>
+    
+    <div class="timeline">
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <span class="timeline-year">IV ст. до н.е.</span>
+                <h3>Давня історія</h3>
+                <p>Територію Криму населяли таври, скіфи, греки-колоністи. Засновані Херсонес, Пантікапей.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item right">
+            <div class="timeline-content">
+                <span class="timeline-year">988 р.</span>
+                <h3>Хрещення Русі</h3>
+                <p>Князь Володимир прийняв християнство в Херсонесі (Корсуні), що стало поворотним моментом для всієї Русі.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <span class="timeline-year">1441-1783</span>
+                <h3>Кримське ханство</h3>
+                <p>Держава кримських татар під протекторатом Османської імперії. Постійні набіги на українські землі.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-content">
+                <span class="timeline-year">1783</span>
+                <h3>Анексія Росією</h3>
+                <p>Катерина ІІ анексує Кримське ханство. Початок російської колонізації та знищення кримськотатарської культури.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <span class="timeline-year">1917-1921</span>
+                <h3>Кримська Народна Республіка</h3>
+                <p>Перша спроба створення демократичної мусульманської держави. Лідер — Номан Челебіджіхан.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-content">
+                <span class="timeline-year">1921</span>
+                <h3>Кримська АРСР</h3>
+                <p>Утворена у складі РРФСР. Період коренізації, а згодом — сталінських репресій.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <span class="timeline-year" style="background: var(--danger);">18 травня 1944</span>
+                <h3>Депортація кримських татар</h3>
+                <p>За 3 дні радянська влада депортувала понад 200,000 кримських татар. Геноцид, визнаний Верховною Радою України.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-content">
+                <span class="timeline-year" style="background: var(--success);">19 лютого 1954</span>
+                <h3>Передача Криму Україні</h3>
+                <p>Президія ВР СРСР передала Кримську область зі складу РРФСР до УРСР. Юридично бездоганне рішення.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <span class="timeline-year">1991</span>
+                <h3>Відновлення автономії</h3>
+                <p>Після референдуму відновлено Кримську АРСР у складі незалежної України. Повернення кримських татар.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item right">
+            <div class="timeline-content">
+                <span class="timeline-year">5 грудня 1994</span>
+                <h3>Будапештський меморандум</h3>
+                <p>Україна відмовилась від ядерної зброї в обмін на гарантії територіальної цілісності від РФ, США, Великої Британії.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">📋 Чи була передача 1954 року законною?</div>
+            <div class="accordion-content">
+                <p>Так, абсолютно. Передача була здійснена відповідно до Конституції СРСР 1936 року:</p>
+                <ul>
+                    <li>Рішення ухвалено Президією Верховної Ради СРСР</li>
+                    <li>Затверджено Верховними Радами РРФСР та УРСР</li>
+                    <li>Відповідало тогочасному радянському законодавству</li>
+                    <li>Міжнародне право не регулювало внутрішні кордони союзних республік</li>
+                </ul>
+                <p><strong>Висновок:</strong> Після розпаду СРСР у 1991 році Крим залишився у складі України як її автономна республіка, що визнано світовою спільнотою.</p>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">🌊 Чому Крим стратегічно важливий?</div>
+            <div class="accordion-content">
+                <ul>
+                    <li><strong>Військовий аспект:</strong> Контроль над Чорним морем, доступ до Середземномор'я</li>
+                    <li><strong>Економічний аспект:</strong> Портова інфраструктура, туризм, шельфові родовища</li>
+                    <li><strong>Енергетичний аспект:</strong> Поклади нафти, газу, можливість ВЕС</li>
+                    <li><strong>Логістичний аспект:</strong> Морські шляхи, потенційні транспортні коридори</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- OCCUPATION SECTION -->
+<div id="occupation" class="section">
+    <h2 class="section-title">Окупація: Факти та Наслідки</h2>
+    
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-header danger">
+                ⚠️ Хронологія агресії
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>20 лютого 2014:</strong> Перші російські військові в Криму</li>
+                    <li><strong>27 лютого:</strong> Захоплення парламенту Криму</li>
+                    <li><strong>16 березня:</strong> Нелегітимний "референдум"</li>
+                    <li><strong>18 березня:</strong> Підписання "договору" про анексію</li>
+                    <li><strong>27 березня:</strong> Резолюція ГА ООН 68/262 (100 країн за цілісність України)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header warning">
+                👥 Права людини
+            </div>
+            <div class="card-body">
+                <p><strong>Політичні переслідування:</strong></p>
+                <ul>
+                    <li>Понад 150 політв'язнів у російських в'язницях</li>
+                    <li>Заборона Меджлісу кримськотатарського народу</li>
+                    <li>Ліквідація українських ЗМІ та освіти</li>
+                    <li>Обшуки, затримання, катування активістів</li>
+                </ul>
+                <p style="margin-top: 15px; font-weight: 600;">Відомі в'язні:</p>
+                <p style="font-size: 0.9rem;">Олег Сенцов, Наріман Джелял, Ахтем Чийгоз, Емір-Усеїн Куку, Владислав Єсипенко</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header info">
+                🌍 Міжнародна реакція
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li>🇺🇳 ООН: Резолюції про територіальну цілісність України</li>
+                    <li>🇪🇺 ЄС: Санкції проти РФ, невизнання анексії</li>
+                    <li>🇺🇸 США: Пакет санкцій, підтримка України</li>
+                    <li>⚖️ ЄСПЛ: Визнання РФ окупаційною державою</li>
+                    <li>🏛️ МС ООН: Розгляд справи про дискримінацію</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header success">
+                🌱 Екологічні злочини
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li>Перекриття Північно-Кримського каналу (відновлено у 2022)</li>
+                    <li>Виснаження водних ресурсів півострова</li>
+                    <li>Незаконне будівництво, знищення пам'яток</li>
+                    <li>Мілітаризація заповідних територій</li>
+                    <li>Загроза унікальній екосистемі Чорного моря</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion">
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">📊 Статистика окупації</div>
+            <div class="accordion-content">
+                <div class="stat-box">
+                    <span>Політв'язнів у РФ</span>
+                    <span class="stat-number">150+</span>
+                </div>
+                <div class="stat-box">
+                    <span>Зниклих безвісти</span>
+                    <span class="stat-number">40+</span>
+                </div>
+                <div class="stat-box">
+                    <span>Зруйнованих пам'яток</span>
+                    <span class="stat-number">100+</span>
+                </div>
+                <div class="stat-box">
+                    <span>Виселених активістів</span>
+                    <span class="stat-number">10,000+</span>
+                </div>
+                <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+                    * Дані правозахисних організацій (Кримська правозахисна група, ЗМІЛ)
+                </p>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">🔍 Що таке "референдум" 2014 року?</div>
+            <div class="accordion-content">
+                <p><strong>Чому він нелегітимний:</strong></p>
+                <ul>
+                    <li>Проведений під дулами автоматів окупантів</li>
+                    <li>Без дотримання демократичних стандартів</li>
+                    <li>Без спостерігачів ОБСЄ та міжнародних організацій</li>
+                    <li>Суперечить Конституції України та міжнародному праву</li>
+                    <li>Не визнаний жодною демократичною державою світу</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Результат:</strong> Резолюція ГА ООН 68/262 визнала його недійсним.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- RESISTANCE SECTION -->
+<div id="resistance" class="section">
+    <h2 class="section-title">Спротив: Герої Нашого Часу</h2>
+    
+    <p style="text-align: center; font-size: 1.1rem; margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">
+        Крим ніколи не мовчав. Кожного дня тисячі людей продовжують боротьбу за свободу півострова.
+    </p>
+
+    <div class="heroes-grid">
+        <div class="hero-card">
+            <div class="hero-avatar">МД</div>
+            <div class="hero-name">Мустафа Джемілєв</div>
+            <div class="hero-role">Лідер кримськотатарського народу</div>
+            <div class="hero-desc">Герой України, депутат ВРУ. Борець за права кримських татар, повернення на Батьківщину після депортації.</div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-avatar">РЧ</div>
+            <div class="hero-name">Рефат Чубаров</div>
+            <div class="hero-role">Голова Меджлісу</div>
+            <div class="hero-desc">Політик, правозахисник. Організатор мирного спротиву окупації, координатор міжнародної підтримки Криму.</div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-avatar">ОС</div>
+            <div class="hero-name">Олег Сенцов</div>
+            <div class="hero-role">Режисер, політв'язень</div>
+            <div class="hero-desc">Засуджений на 20 років за спротив окупації. Символ незламності українського духу. Звільнений у 2019.</div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-avatar">НД</div>
+            <div class="hero-name">Наріман Джелял</div>
+            <div class="hero-role">Політик, заступник голови Меджлісу</div>
+            <div class="hero-desc">Затриманий у 2021, засуджений на 17 років. Продовжує боротьбу з російської в'язниці.</div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-avatar">ВЗ</div>
+            <div class="hero-name">Військові ЗСУ</div>
+            <div class="hero-role">Захисники 2014 року</div>
+            <div class="hero-desc">Близько 20,000 українських військових відмовилися присягнути РФ. Вийшли з Криму з прапорами України.</div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-avatar">🕊️</div>
+            <div class="hero-name">Кримські журналісти</div>
+            <div class="hero-role">Голос правди</div>
+            <div class="hero-desc">Роблять неможливе: документують злочини окупантів, поширюють правду попри загрозу життю.</div>
+        </div>
+    </div>
+
+    <div class="cta-box" style="margin-top: 40px;">
+        <h3>✊ Як підтримати Крим зараз?</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+            <div>📢 Не мовчати про Крим у соцмережах</div>
+            <div>✉️ Писати листи політв'язням</div>
+            <div>🎗️ Носити символіку "Крим — це Україна"</div>
+            <div>📚 Вивчати та поширювати правду</div>
+            <div>💙 Підтримувати кримськотатарський бізнес</div>
+            <div>🗳️ Голосувати за проукраїнську політику</div>
+        </div>
+    </div>
+</div>
+
+<!-- LAW SECTION -->
+<div id="law" class="section">
+    <h2 class="section-title">Міжнародне право та Крим</h2>
+    
+    <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 25px;">
+        <h3 style="color: var(--blue); margin-top: 0;">📜 Ключові документи</h3>
+        
+        <div class="accordion">
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">🇺🇳 Статут ООН (1945)</div>
+                <div class="accordion-content">
+                    <p><strong>Стаття 2(4):</strong> Заборона застосування сили проти територіальної цілісності будь-якої держави.</p>
+                    <p><strong>Стаття 51:</strong> Право на самооборону у разі збройного нападу.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">📋 Гельсінський акт (1975)</div>
+                <div class="accordion-content">
+                    <p>Підтверджує непорушність кордонів у Європі та заборону змінювати їх силою. Підписаний СРСР, правонаступником якого є РФ.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">🤝 Будапештський меморандум (1994)</div>
+                <div class="accordion-content">
+                    <p>РФ, США та Велика Британія гарантували територіальну цілісність України в обмін на відмову від ядерної зброї. Росія грубо порушила ці зобов'язання.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">⚖️ Римський статут МКС</div>
+                <div class="accordion-content">
+                    <p>Анексія території іншої держави може кваліфікуватися як воєнний злочин. МКС розслідує ситуацію в Криму з 2014 року.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-header info">🏛️ Резолюції ООН</div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>68/262 (2014):</strong> Про територіальну цілісність України (100 "за")</li>
+                    <li><strong>71/205 (2016):</strong> Про права людини в Криму</li>
+                    <li><strong>73/194 (2018):</strong> Про мілітаризацію Криму</li>
+                    <li><strong>76/262 (2022):</strong> Про наслідки анексії</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header success">🇪🇺 Санкції ЄС</div>
+            <div class="card-body">
+                <ul>
+                    <li>Заборона інвестицій у Крим</li>
+                    <li>Заборона імпорту кримських товарів</li>
+                    <li>Обмеження на туристичні послуги</li>
+                    <li>Персональні санкції проти організаторів анексії</li>
+                    <li>Блокування активів у європейських банках</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header warning">⚖️ Судові процеси</div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>ЄСПЛ:</strong> "Україна проти Росії" — визнання окупації</li>
+                    <li><strong>МС ООН:</strong> Справа про дискримінацію та фінансування тероризму</li>
+                    <li><strong>МКС:</strong> Попереднє розслідування воєнних злочинів</li>
+                    <li><strong>Арбітраж:</strong> Справа про права в Чорному морі</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div style="background: #e8f4fd; border-left: 4px solid var(--blue); padding: 20px; border-radius: 0 10px 10px 0; margin-top: 25px;">
+        <h4 style="margin-top: 0; color: var(--blue);">💡 Важливо знати:</h4>
+        <p style="margin: 0;">
+            Міжнародне право не визнає анексію Криму. На всіх офіційних картах ООН, ЄС, НАТО Крим позначено як частина України. 
+            Будь-які дії РФ на півострові вважаються незаконними згідно з міжнародним правом.
+        </p>
+    </div>
+</div>
+
+<!-- QUIZ SECTION -->
+<div id="quiz" class="section">
+    <h2 class="section-title">Перевір свої знання</h2>
+    
+    <div class="quiz-container">
+        <div id="quiz-form">
+            <!-- Q1 -->
+            <div class="question">
+                <div class="question-text">1. У якому році Крим був переданий зі складу РРФСР до УРСР?</div>
+                <div class="options">
+                    <button onclick="checkAnswer(this, false, 1)">1945</button>
+                    <button onclick="checkAnswer(this, true, 1)">1954 ✓</button>
+                    <button onclick="checkAnswer(this, false, 1)">1991</button>
+                    <button onclick="checkAnswer(this, false, 1)">2014</button>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question">
+                <div class="question-text">2. Що сталося 18 травня 1944 року?</div>
+                <div class="options">
+                    <button onclick="checkAnswer(this, false, 2)">Початок Другої світової</button>
+                    <button onclick="checkAnswer(this, false, 2)">Будівництво АЕС</button>
+                    <button onclick="checkAnswer(this, true, 2)">Депортація кримських татар ✓</button>
+                    <button onclick="checkAnswer(this, false, 2)">Заснування Ялти</button>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question">
+                <div class="question-text">3. Скільки країн підтримали резолюцію ООН 68/262 про цілісність України?</div>
+                <div class="options">
+                    <button onclick="checkAnswer(this, false, 3)">56</button>
+                    <button onclick="checkAnswer(this, false, 3)">78</button>
+                    <button onclick="checkAnswer(this, true, 3)">100 ✓</button>
+                    <button onclick="checkAnswer(this, false, 3)">150</button>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question">
+                <div class="question-text">4. Хто такий Мустафа Джемілєв?</div>
+                <div class="options">
+                    <button onclick="checkAnswer(this, false, 4)">Російський політик</button>
+                    <button onclick="checkAnswer(this, true, 4)">Лідер кримськотатарського народу, Герой України ✓</button>
+                    <button onclick="checkAnswer(this, false, 4)">Відомий артист</button>
+                    <button onclick="checkAnswer(this, false, 4)">Історик-археолог</button>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question">
+                <div class="question-text">5. Що гарантував Україні Будапештський меморандум 1994 року?</div>
+                <div class="options">
+                    <button onclick="checkAnswer(this, false, 5)">Економічну допомогу</button>
+                    <button onclick="checkAnswer(this, false, 5)">Членство в НАТО</button>
+                    <button onclick="checkAnswer(this, true, 5)">Гарантії територіальної цілісності ✓</button>
+                    <button onclick="checkAnswer(this, false, 5)">Безвізовий режим</button>
+                </div>
+            </div>
+
+            <button onclick="showResult()" class="cta-btn" style="margin-top: 20px; width: 100%;">Завершити тест →</button>
+        </div>
+        
+        <div id="result" class="result-box">
+            <div class="score-display" id="scoreDisplay">0/5</div>
+            <p id="resultMessage" style="font-size: 1.2rem; margin: 15px 0;"></p>
+            <button onclick="resetQuiz()" class="cta-btn" style="background: white; color: var(--blue);">Спробувати ще раз 🔄</button>
+        </div>
+    </div>
+</div>
+
+<!-- RESOURCES SECTION -->
+<div id="resources" class="section">
+    <h2 class="section-title">Корисні ресурси</h2>
+    
+    <ul class="resource-list">
+        <li>
+            <span class="resource-icon">🗺️</span>
+            <div>
+                <a href="https://crimea.ua" target="_blank">Crimea.ua</a> — офіційний портал про Крим
+                <p style="margin: 5px 0 0; font-size: 0.9rem; color: #666;">Історія, культура, новини, інтерактивні карти</p>
+            </div>
+        </li>
+        <li>
+            <span class="resource-icon">⚖️</span>
+            <div>
+                <a href="https://crimeahumanrights.org" target="_blank">Кримська правозахисна група</a>
+                <p style="margin: 5px 0 0; font-size: 0.9rem; color: #666;">Моніторинг прав людини, звіти, бази даних політв'язнів</p>
+            </div>
+        </li>
+        <li>
+            <span class="resource-icon">📰</span>
+            <div>
+                <a href="https://ua.krymr.com" target="_blank">Крим.Реалії</a>
+                <p style="margin: 5px 0 0; font-size: 0.9rem; color: #666;">Новини про Крим від Радіо Свобода</p>
+            </div>
+        </li>
+        <li>
+            <span class="resource-icon">🎬</span>
+            <div>
+                <a href="https://youtu.be/crimea_docs" target="_blank">Документальні фільми</a>
+                <p style="margin: 5px 0 0; font-size: 0.9rem; color: #666;">"Крим. Шлях додому", "Номери", "Вільні" та інші</p>
+            </div>
+        </li>
+        <li>
+            <span class="resource-icon">📚</span>
+            <div>
+                <a href="https://library.crimea.ua" target="_blank">Е-бібліотека про Крим</a>
+                <p style="margin: 5px 0 0; font-size: 0.9rem; color: #666;">Книги, статті, архівні документи у вільному доступі</p>
+            </div>
+        </li>
+        <li>
+            <span class="resource-icon">✉️</span>
+            <div>
+                <a href="https://letsmyletters.org" target="_blank">Листи політв'язням</a>
+                <p style="margin: 5px 0 0; font-size: 0.9rem; color: #666;">Як написати підтримуючий лист ув'язненим у РФ</p>
+            </div>
+        </li>
+    </ul>
+
+    <div class="cta-box">
+        <h3>📥 Завантажити матеріали</h3>
+        <p style="margin-bottom: 15px;">Презентація, роздаткові матеріали, інфографіка для уроку</p>
+        <div class="cta-buttons">
+            <button class="cta-btn" onclick="alert('Функція завантаження буде доступна після збереження сторінки!')">📄 Завантажити PDF</button>
+            <button class="cta-btn" onclick="window.print()">🖨️ Надрукувати</button>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px; padding: 20px; background: white; border-radius: 15px;">
+        <h3 style="color: var(--blue);">💬 Зворотний зв'язок</h3>
+        <p>Маєте пропозиції щодо покращення уроку?</p>
+        <p style="font-weight: 600;">📧 education@crimea.ua</p>
+    </div>
+</div>
+
+<footer>
+    <div class="flag-large">🇺🇦</div>
+    <p><strong>Крим — це Україна</strong></p>
+    <p>Створено для виховної години • 2024</p>
+    <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 15px;">
+        "Повернемо своє. Повернемо всіх." — Володимир Зеленський
+    </p>
+</footer>
+
+<script>
+    // Section Navigation with Progress
+    function openSection(sectionId, progress) {
+        // Hide all sections
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        
+        // Show selected
+        document.getElementById(sectionId).classList.add('active');
+        event.target.classList.add('active');
+        
+        // Update progress
+        updateProgress(progress);
+        
+        // Scroll to top
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function updateProgress(percent) {
+        document.getElementById('progressFill').style.width = percent + '%';
+        document.getElementById('progressText').textContent = percent + '%';
+    }
+
+    // Accordion
+    function toggleAccordion(header) {
+        const item = header.parentElement;
+        const content = header.nextElementSibling;
+        
+        // Close others
+        document.querySelectorAll('.accordion-item').forEach(i => {
+            if (i !== item) {
+                i.classList.remove('active');
+                i.querySelector('.accordion-content').style.maxHeight = null;
+            }
+        });
+        
+        // Toggle current
+        item.classList.toggle('active');
+        if (item.classList.contains('active')) {
+            content.style.maxHeight = content.scrollHeight + "px";
+        } else {
+            content.style.maxHeight = null;
+        }
+    }
+
+    // Quiz Logic
+    let quizAnswers = {};
+    let quizSubmitted = false;
+
+    function checkAnswer(btn, isCorrect, questionId) {
+        if (quizSubmitted) return;
+        
+        const options = btn.parentElement.querySelectorAll('button');
+        
+        // Disable all buttons in this question
+        options.forEach(b => {
+            b.disabled = true;
+            if (b.getAttribute('onclick').includes('true')) {
+                b.classList.add('correct');
+            }
+        });
+        
+        // Mark user choice
+        if (!isCorrect) {
+            btn.classList.add('wrong');
+        }
+        
+        // Store answer
+        quizAnswers[questionId] = isCorrect;
+    }
+
+    function showResult() {
+        if (Object.keys(quizAnswers).length < 5) {
+            alert('Будь ласка, дайте відповідь на всі 5 питань!');
+            return;
+        }
+        
+        quizSubmitted = true;
+        const score = Object.values(quizAnswers).filter(a => a).length;
+        
+        document.getElementById('quiz-form').style.display = 'none';
+        const resultBox = document.getElementById('result');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const message = document.getElementById('resultMessage');
+        
+        scoreDisplay.textContent = `${score}/5`;
+        resultBox.classList.add('show');
+        
+        if (score === 5) {
+            resultBox.style.background = '#d4edda';
+            resultBox.style.color = '#155724';
+            message.textContent = '🏆 Відмінно! Ви справжній експерт з історії Криму!';
+        } else if (score >= 3) {
+            resultBox.style.background = '#fff3cd';
+            resultBox.style.color = '#856404';
+            message.textContent = '👍 Добре! Але є куди рости. Перечитайте матеріал ще раз.';
+        } else {
+            resultBox.style.background = '#f8d7da';
+            resultBox.style.color = '#721c24';
+            message.textContent = '📚 Не засмучуйтесь! Крим вартий того, щоб вивчити його історію.';
+        }
+    }
+
+    function resetQuiz() {
+        quizAnswers = {};
+        quizSubmitted = false;
+        
+        document.getElementById('quiz-form').style.display = 'block';
+        document.getElementById('result').classList.remove('show');
+        
+        document.querySelectorAll('.options button').forEach(btn => {
+            btn.classList.remove('correct', 'wrong');
+            btn.disabled = false;
+        });
+    }
+
+    // Initialize
+    updateProgress(0);
+</script>
+
+</body>
+</html>
